@@ -1,5 +1,7 @@
 # Tech Stack
 
+> **Target stack:** this page records the intended production technology choices. The current repository includes the Next.js web app and seed tools, but not every backend, infrastructure, and operations component listed here. See the [local development guide](../08-guides/local-development.md) for verified commands and dependencies.
+
 Principle: boring, well-supported, strongly typed, and operable by one person. Alternatives and reasoning in ADRs.
 
 | Layer | Choice | Why | Alternatives considered | ADR |

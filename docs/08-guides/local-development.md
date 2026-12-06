@@ -1,51 +1,60 @@
-# Local Development
+# Local development
 
-> The codebase is not scaffolded yet (M0). This guide defines the target developer experience; update as the repo takes shape.
+This guide covers the tools and commands currently present in the repository. The web application is under `apps/web`; the seed-data utilities are independent under `db/seed`. There is no root-level workspace, migration command, backend service, or Docker Compose setup.
 
 ## Prerequisites
-Node LTS (via `.nvmrc`), pnpm, Docker Desktop, Git, an editor with ESLint/Prettier.
 
-## Setup
-```bash
-git clone <repo> payrole && cd payrole
-git config core.hooksPath .githooks
-corepack enable && pnpm install
-cp .env.example .env.local            # placeholders only; never commit real values
-docker compose up -d postgres redis minio mailpit
-pnpm db:migrate && pnpm db:seed       # synthetic data, Filipino names, edge-case employees
-pnpm dev                              # web :3000, api :4000, worker
+- Node.js compatible with the versions required by the package dependencies.
+- npm (the web app has a committed `package-lock.json`).
+- Microsoft Edge for the current Playwright configuration, unless `PW_CHANNEL` is set to another installed browser channel.
+
+## Run the web app
+
+From the repository root in PowerShell:
+
+```powershell
+Set-Location apps\web
+npm ci
+npm run dev
 ```
 
-## Local services
-| Service | Purpose | Port |
-|---|---|---|
-| Postgres 16 | DB with RLS | 5432 |
-| Redis | Queue/cache | 6379 |
-| MinIO | S3-compatible storage | 9000 |
-| Mailpit | Email capture | 8025 |
-| Mock IdP (Dex/Keycloak dev) | OIDC login | 5556 |
+Open `http://localhost:3100`. The app includes Next.js route handlers used by the prototype; these are not a separately deployed production API.
 
-## Common tasks
+## Validate the web app
+
+Run commands from `apps/web`:
+
 | Task | Command |
 |---|---|
-| Unit + golden tests | `pnpm test` |
-| Integration tests | `pnpm test:int` (Testcontainers) |
-| E2E | `pnpm test:e2e` |
-| Mutation (rules) | `pnpm test:mutation` |
-| Lint/typecheck | `pnpm lint && pnpm typecheck` |
-| Security check (secrets, SAST, deps) | `pnpm security:check` |
-| New migration | `pnpm db:new <name>` |
-| Regenerate API client | `pnpm api:gen` |
-| Run one payroll fixture | `pnpm payroll:fixture PC-02` |
+| Type-check | `npm run typecheck` |
+| Unit tests | `npm test` |
+| Production build | `npm run build` |
+| Browser tests | `npm run e2e` |
+| Regenerate API types from OpenAPI | `npm run api:types` |
 
-## Rules for local work
-- Synthetic data only; never import production data.
-- Never commit `.env*` (except `.env.example`).
-- Run `pnpm security:check` before every commit.
-- Use a test tenant; verify RLS by running as the app role, not the owner.
-- Time zone for tests pinned to Asia/Manila; tests also run in UTC to catch bugs.
+The browser-test configuration starts the built app with `next start`. Build first with `npm run build`; the configured browser channel must be installed. Use `PW_CHANNEL` to select another installed Playwright browser channel.
+
+## Generate and verify seed data
+
+The seed tools have their own package and dependencies. From the repository root:
+
+```powershell
+Set-Location db\seed
+npm install
+npm run generate
+npm run verify
+```
+
+`generate` rewrites `seed.sql` and `people.json`; make source changes in `generate.mjs`, not in generated files. `verify` loads the schema and seed into in-memory PostgreSQL and checks data invariants. See the [seed data guide](../../db/seed/README.md) for safety limits and supported use.
+
+## Data safety
+
+- Use synthetic data only. Never copy production or customer data into a local environment, tests, screenshots, or seed files.
+- The seed contains placeholder statutory rule sets with no rates. It is not for production.
+- Do not commit credentials or real environment files.
 
 ## Troubleshooting
-- RLS returns no rows: tenant context not set (`SET LOCAL app.tenant_id`).
-- Money mismatch: look for float use; the lint rule should catch it.
-- Hooks not running: confirm `git config core.hooksPath`.
+
+- If the app does not start, confirm the working directory is `apps/web` and `npm ci` completed.
+- If browser tests cannot launch, confirm the selected browser channel is installed or set `PW_CHANNEL` to an installed channel.
+- If seed verification fails, regenerate the seed from `generate.mjs` and inspect the reported invariant; do not edit generated SQL to bypass a check.

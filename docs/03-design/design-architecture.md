@@ -1,5 +1,7 @@
 # Design Architecture (frontend structure)
 
+> **Architecture guidance, not a literal repository map:** the current app lives under `apps/web/src` and its route handlers under `apps/web/src/app/api`. This page describes intended frontend boundaries; update the folder sketch as the implementation evolves.
+
 How the interface code is organised so the visual language ([ADR-015](adr/ADR-015-ui-design-language-revised.md)) stays consistent and the multi-role shell ([ADR-013](adr/ADR-013-multi-role-access-model.md)) stays safe. System architecture: [HLD](hld/high-level-design.md). Look and feel: [ui-design-system](ui-design-system.md).
 
 ## 1. Stack

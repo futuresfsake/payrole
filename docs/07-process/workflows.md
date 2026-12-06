@@ -43,7 +43,7 @@ Owner wears Product, BA, Dev, QA, Security, Ops hats. To reduce self-review blin
 Monitor agency circulars → draft rule-set version with citation → run golden tests + new cases → second-person approval (SoD, external reviewer for solo) → release as data → notify customers → verify next payroll.
 
 ## Documentation workflow
-Docs-as-code in same PR. Doc changes to requirements/BRs need traceability update. ADR for any architectural decision. Gap register updated on discovery.
+Docs-as-code in the same PR as the behavior or process change. Update requirements and traceability together; record architectural decisions in ADRs; update the gap register when new gaps are found. Keep proposed architecture distinct from verified implementation. See [documentation governance](documentation-governance.md) for document placement, status, and maintenance rules.
 
 ## Communication
 Decisions in ADRs, status in weekly notes, incidents in incident record. Customer-facing changes in release notes.

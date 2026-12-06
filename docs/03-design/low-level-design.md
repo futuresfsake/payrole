@@ -1,5 +1,7 @@
 # Low-Level Design
 
+> **Target design, not as-built:** the repository is not yet organized as the monorepo shown below. The current implementation is under `apps/web`, with the initial database schema and seed tools under `db/`. Treat the following service boundaries and request lifecycle as planned architecture; reconcile them with code before implementation.
+
 ## 1. Repository layout (monorepo, pnpm workspaces)
 ```
 /apps/web            Next.js PWA (UI only; calls API)

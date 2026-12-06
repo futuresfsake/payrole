@@ -1,5 +1,7 @@
 # API Design
 
+> **Target API design:** this page describes the intended product API, not the complete behavior currently implemented. The checked-in [OpenAPI contract](../../apps/web/openapi/payrole.yaml) and route handlers are authoritative for the prototype; update this design as the public API is built.
+
 Style: REST, JSON, OpenAPI 3.1 (contract-first, lint with Spectral). Base `/v1`. Auth: session cookie (first-party web, SameSite=Lax/Strict, CSRF token) or OAuth2 bearer (integrations).
 
 ## Conventions

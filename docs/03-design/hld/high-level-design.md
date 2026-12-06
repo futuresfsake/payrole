@@ -1,16 +1,18 @@
 # High-Level Design
 
-Status: **Draft v0.2 for owner review** (2026-11-17). Supersedes v0.1. Visual version: [hld.html](hld.html) (open in a browser). UI look and feel: [ui-design-system](../ui-design-system.md) and [ui-preview.html](ui-preview.html).
+Status: **Target architecture baseline v0.2** (2026-11-17), not an as-built description. The repository now contains a Next.js prototype with route-handler-backed demo APIs; the production architecture below is not fully implemented. Reconcile this design with the code before using it as an implementation or deployment guide. Visual version: [hld.html](hld.html) (open in a browser). UI look and feel: [ui-design-system](../ui-design-system.md) and [ui-preview.html](ui-preview.html).
 
 What changed from v0.1: multi-role access model ([ADR-013](../adr/ADR-013-multi-role-access-model.md)), a frontend architecture organised by workspace, the design language ([ADR-015](../adr/ADR-015-ui-design-language-revised.md)), a seed-data strategy, C4-style levels, key flows, and a decision table. Full change list: [change record](../../00-overview/change-record-2026-11-17.md).
 
-## 0. Review checklist for the owner
-Please confirm or change each before any code is written:
-1. Roles: the 12 roles and 7 SoD rules in §5 (and [roles-and-permissions](../../02-requirements/access/roles-and-permissions.md)).
-2. Workspaces as the frontend unit (Me, Team, HR, Payroll, Admin, Privacy, Audit) in §6.
-3. Calm business-software design direction ([ADR-015](../adr/ADR-015-ui-design-language-revised.md)) and the preview.
-4. Seed data scope in §9.
+## 0. Design validation checklist
+Before implementing or deploying a capability from this target design, verify the relevant assumptions against the current code, approved ADRs, and operational constraints:
+1. Roles and SoD rules in §5 and [roles-and-permissions](../../02-requirements/access/roles-and-permissions.md).
+2. Workspace boundaries and route behavior in §6.
+3. Design direction in [ADR-015](../adr/ADR-015-ui-design-language-revised.md) and the preview.
+4. Seed-data scope in §9.
 5. HLD decisions D-01 to D-12 in §12.
+
+Record a changed architectural choice in an ADR and update this design when implementation diverges.
 
 ## 1. System context (C4 level 1)
 ```mermaid

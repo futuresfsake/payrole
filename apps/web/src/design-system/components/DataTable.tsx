@@ -55,6 +55,7 @@ export interface DataTableProps<T> {
 
 export function DataTable<T>(props: DataTableProps<T>) {
   const { caption, columns, data, getRowId, compact, loading, error, onRetry, empty, filters, selectedRowId, onRowClick, sorting, onSortingChange, pagination, bulkActions, onExport } = props;
+  const hasBulkActions = Boolean(bulkActions);
   const [visibility, setVisibility] = useState<VisibilityState>(() =>
     Object.fromEntries(columns.filter((column) => column.hiddenByDefault).map((column) => [column.id, false])),
   );
@@ -62,7 +63,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
 
   const defs = useMemo<ColumnDef<T>[]>(
     () => [
-      ...(bulkActions
+      ...(hasBulkActions
         ? [
             {
               id: "select",
@@ -86,8 +87,9 @@ export function DataTable<T>(props: DataTableProps<T>) {
         }),
       ),
     ],
-    [columns, bulkActions],
+    [columns, hasBulkActions],
   );
+  const byId = useMemo(() => new Map(columns.map((column) => [column.id, column])), [columns]);
 
   const table = useReactTable({
     data: data as T[],
@@ -107,7 +109,6 @@ export function DataTable<T>(props: DataTableProps<T>) {
 
   const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   const rowHeight = compact ? "h-8" : "h-10";
-  const byId = new Map(columns.map((column) => [column.id, column]));
 
   return (
     <div>
